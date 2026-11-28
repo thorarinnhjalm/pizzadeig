@@ -105,7 +105,7 @@ export function NorwegianDoughCalculator() {
             </h3>
             <dl className="divide-y divide-(--color-border-light) text-sm tabular-nums">
               <div className="flex justify-between py-2.5">
-                <dt className="text-(--color-text-secondary)">Tipo 00 hvetemel</dt>
+                <dt className="text-(--color-text-secondary)">Tipo 00-hvetemel</dt>
                 <dd className="font-bold text-foreground">{flour} g</dd>
               </div>
               <div className="flex justify-between py-2.5">

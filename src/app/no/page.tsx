@@ -20,16 +20,16 @@ export default function NorwegianPizzadeigPage() {
     recipeCategory: 'Pizzadeig',
     recipeCuisine: 'Italian',
     recipeIngredient: [
-      '600 g Tipo 00 hvetemel (12–13% protein)',
+      '600 g Tipo 00-hvetemel (12–13% protein)',
       '390 ml kaldt vann (65%)',
       '15 g fint havsalt (2,5%)',
       '2 g tørrgjær (eller 6 g fersk gjær)',
     ],
     recipeInstructions: [
-      { '@type': 'HowToStep', text: 'Bland mel og tørrgjær i en bolle. Hell i kaldt vann og rør til alt melet er fuktet. La hvile 20 minutter (autolyse).' },
+      { '@type': 'HowToStep', text: 'Bland mel og tørrgjær i en bolle. Hell i kaldt vann og rør til alt melet er blandet inn. La hvile i 20 minutter (autolyse).' },
       { '@type': 'HowToStep', text: 'Tilsett salt og elt i 10 minutter til deigen er glatt og smidig.' },
-      { '@type': 'HowToStep', text: 'La deigen hvile 1 time i romtemperatur, del i 4 emner på ~250 g og legg i en lufttett boks.' },
-      { '@type': 'HowToStep', text: 'Kaldhev i kjøleskap (4 °C) i 24–48 timer. Ta ut 2–3 timer før steking på maks varme (250–275 °C på pizzastål eller 450 °C i pizzaovn).' },
+      { '@type': 'HowToStep', text: 'La deigen hvile 1 time i romtemperatur, del i 4 emner på ca. 250 g og legg i en lufttett boks.' },
+      { '@type': 'HowToStep', text: 'Kaldhev i kjøleskap (4 °C) i 24–48 timer. Ta emnene ut 2–3 timer før steking på maks varme (250–275 °C på pizzastål eller 450 °C i pizzaovn).' },
     ],
   };
 
@@ -94,7 +94,7 @@ export default function NorwegianPizzadeigPage() {
               Pizzadeig oppskrift & kalkulator
             </h1>
             <p className="text-base md:text-lg text-(--color-text-secondary) leading-relaxed">
-              Beregn nøyaktig mengde Tipo 00 mel, vann, salt og gjær for 24 timer, 48 timer eller rask pizzadeig samme dag — tilpasset både vanlig stekeovn og pizzaovn.
+              Beregn nøyaktig mengde Tipo 00-mel, vann, salt og gjær for 24 timer, 48 timer eller rask pizzadeig samme dag – tilpasset både vanlig stekeovn og pizzaovn.
             </p>
           </header>
 
@@ -118,16 +118,16 @@ export default function NorwegianPizzadeigPage() {
                   24 timer langtidshevet pizzadeig
                 </h3>
                 <p className="text-sm text-(--color-text-secondary) mb-4">
-                  Beste hverdagsdeigen (65% hydrering). Blande kvelden før, kaldhev i kjøleskap og stek dagen etter.
+                  Den beste hverdagsdeigen (65% hydrering). Bland kvelden før, kaldhev i kjøleskapet og stek dagen etter.
                 </p>
                 <ul className="text-sm text-(--color-text-secondary) space-y-1 mb-4 tabular-nums">
-                  <li>• 600 g Tipo 00 hvetemel</li>
+                  <li>• 600 g Tipo 00-hvetemel</li>
                   <li>• 390 ml kaldt vann</li>
                   <li>• 15 g fint havsalt</li>
                   <li>• 2 g tørrgjær (6 g fersk)</li>
                 </ul>
                 <p className="text-xs text-(--color-text-tertiary) mt-auto">
-                  Gir 4 pizzaer (~250 g). Ta ut 2–3 timer før steking.
+                  Gir 4 pizzaer (ca. 250 g). Ta ut 2–3 timer før steking.
                 </p>
               </article>
 
@@ -136,16 +136,16 @@ export default function NorwegianPizzadeigPage() {
                   Napolitansk pizzadeig (48 timer)
                 </h3>
                 <p className="text-sm text-(--color-text-secondary) mb-4">
-                  Ekte napolitansk stil (62% hydrering) med minimal gjær og luftig, sprø kant (cornicione).
+                  Ekte napolitansk stil (62% hydrering) med lite gjær og luftig, sprø skorpe (cornicione).
                 </p>
                 <ul className="text-sm text-(--color-text-secondary) space-y-1 mb-4 tabular-nums">
-                  <li>• 1000 g Tipo 00 mel (W 260–300)</li>
+                  <li>• 1000 g Tipo 00-mel (W 260–300)</li>
                   <li>• 620 ml kaldt vann</li>
                   <li>• 30 g fint havsalt</li>
                   <li>• 0,7 g tørrgjær (2 g fersk)</li>
                 </ul>
                 <p className="text-xs text-(--color-text-tertiary) mt-auto">
-                  Gir 6 pizzaer (~275 g). Kaldhev 48 timer ved 4 °C.
+                  Gir 6 pizzaer (ca. 275 g). Kaldhev 48 timer ved 4 °C.
                 </p>
               </article>
 
@@ -154,16 +154,16 @@ export default function NorwegianPizzadeigPage() {
                   Rask pizzadeig samme dag (2–3 t)
                 </h3>
                 <p className="text-sm text-(--color-text-secondary) mb-4">
-                  Når pizzalysten kommer brått — ferdig fra elting til steking på under 3 timer.
+                  Når pizzalysten kommer brått – ferdig fra elting til steking på under 3 timer.
                 </p>
                 <ul className="text-sm text-(--color-text-secondary) space-y-1 mb-4 tabular-nums">
-                  <li>• 600 g hvetemel / Tipo 00</li>
+                  <li>• 600 g hvetemel / Tipo 00-mel</li>
                   <li>• 385 ml lunkent vann (30 °C)</li>
                   <li>• 14 g havsalt + 15 ml olivenolje</li>
                   <li>• 6 g tørrgjær + 6 g honning</li>
                 </ul>
                 <p className="text-xs text-(--color-text-tertiary) mt-auto">
-                  Gir 4 pizzaer. Hev 1 time i bolle + 1 time som emner.
+                  Gir 4 pizzaer. Hev 1 time i bolle og 1 time som emner.
                 </p>
               </article>
             </div>
