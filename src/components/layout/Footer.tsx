@@ -35,6 +35,8 @@ export function Footer() {
                 <li><Link href="/flokkar/ostur" className="hover:text-amber-500 transition-colors">Ostur</Link></li>
                 <li><Link href="/topplisti" className="hover:text-amber-500 transition-colors">Topplisti</Link></li>
                 <li><Link href="/pizzuverd" className="hover:text-amber-500 transition-colors">{t('pizza_prices')}</Link></li>
+                <li><Link href="/besta-pizzan-i-reykjavik" className="hover:text-amber-500 transition-colors">Besta pizzan í Reykjavík</Link></li>
+                <li><Link href="/leidbeiningar" className="hover:text-amber-500 transition-colors">Leiðbeiningar</Link></li>
               </ul>
             </div>
             

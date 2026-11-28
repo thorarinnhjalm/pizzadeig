@@ -1,7 +1,7 @@
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
 import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, getTranslations } from 'next-intl/server';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import { notFound } from 'next/navigation';
 import { Playfair_Display, Caveat, Work_Sans } from 'next/font/google';
@@ -62,6 +62,7 @@ export default async function LocaleLayout({
     notFound();
   }
 
+  setRequestLocale(locale);
   const messages = await getMessages();
 
   return (
