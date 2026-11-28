@@ -1,6 +1,7 @@
 export const dynamic = 'force-dynamic';
 import { MetadataRoute } from 'next';
 import { mockRecipes, mockRestaurants } from '@/lib/mockData';
+import { ICELAND_CITIES } from '@/lib/icelandCities';
 import { Timestamp } from 'firebase/firestore';
 
 const BASE_URL = 'https://www.pizzadeig.is';
@@ -36,8 +37,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/um-okkur', changeFrequency: 'monthly' as const, priority: 0.5 },
     { path: '/tengilidir', changeFrequency: 'yearly' as const, priority: 0.3 },
     { path: '/personuvernd', changeFrequency: 'yearly' as const, priority: 0.2 },
-    { path: '/vorur', changeFrequency: 'monthly' as const, priority: 0.5 },
     { path: '/hvad-a-eg', changeFrequency: 'monthly' as const, priority: 0.5 },
+    ...ICELAND_CITIES.map(c => ({ path: `/stadir/svaedi/${c.slug}`, changeFrequency: 'weekly' as const, priority: 0.8 })),
     ...CATEGORY_TYPES.map(type => ({ path: `/flokkar/${type}`, changeFrequency: 'weekly' as const, priority: 0.7 })),
   ];
   // /skilmalar is intentionally noindex, so it is not listed here.

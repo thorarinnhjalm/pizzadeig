@@ -1,0 +1,8 @@
+Reason,Source,Validation,Pages
+Not found (404),Website,Failed,27
+Page with redirect,Website,Failed,14
+Excluded by ‘noindex’ tag,Website,Failed,3
+Crawled - currently not indexed,Google systems,Failed,57
+"Duplicate, Google chose different canonical than user",Google systems,Failed,1
+Discovered – currently not indexed,Google systems,Started,74
+Alternative page with proper canonical tag,Website,Passed,0

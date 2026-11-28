@@ -77,15 +77,30 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const restaurant = await getRestaurant(slug);
   if (!restaurant) return {};
 
+  const menuItems = await getMenu(restaurant.id, slug);
+  const pizzaItems = menuItems.filter(
+    m => typeof m.price === 'number' && m.price > 0 && m.category !== 'Brauð' && m.category !== 'Eftirréttir'
+  );
+  const minPrice = pizzaItems.length > 0 ? Math.min(...pizzaItems.map(m => m.price)) : null;
+  const formattedMin = minPrice ? minPrice.toLocaleString('is-IS') : null;
+
   const isIs = locale === 'is';
   const namePlace = [restaurant.name, restaurant.city].filter(Boolean).join(' ');
   const title = isIs
-    ? `${namePlace} — Matseðill, verð og einkunnir | Pizzadeig.is`
-    : `${namePlace} — Menu, Prices & Ratings | Pizzadeig.is`;
-  const description = (isIs ? restaurant.description_is : restaurant.description_en)
-    || (isIs
-      ? `${restaurant.name}, ${restaurant.address}, ${restaurant.city}. Matseðill, verð og opnunartímar.`
-      : `${restaurant.name}, ${restaurant.address}, ${restaurant.city}. Menu, prices and opening hours.`);
+    ? formattedMin
+      ? `${namePlace} — Matseðill og verð (frá ${formattedMin} kr.) | Pizzadeig.is`
+      : `${namePlace} — Matseðill, verð og opnunartímar | Pizzadeig.is`
+    : formattedMin
+      ? `${namePlace} — Menu & Prices (from ${formattedMin} ISK) | Pizzadeig.is`
+      : `${namePlace} — Menu, Prices & Opening Hours | Pizzadeig.is`;
+  const description = formattedMin
+    ? isIs
+      ? `${restaurant.name}, ${restaurant.address}, ${restaurant.city}. Uppfærður matseðill með ${pizzaItems.length} pizzum frá ${formattedMin} kr. — opnunartímar og staðsetning.`
+      : `${restaurant.name}, ${restaurant.address}, ${restaurant.city}. Updated menu with ${pizzaItems.length} pizzas from ${formattedMin} ISK — opening hours and map.`
+    : (isIs ? restaurant.description_is : restaurant.description_en)
+      || (isIs
+        ? `${restaurant.name}, ${restaurant.address}, ${restaurant.city}. Matseðill, verð og opnunartímar.`
+        : `${restaurant.name}, ${restaurant.address}, ${restaurant.city}. Menu, prices and opening hours.`);
 
   return {
     title,

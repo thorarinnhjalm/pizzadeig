@@ -51,14 +51,19 @@ function getDifficultyLabel(d: string, isIs: boolean) {
   return isIs ? 'Erfitt' : 'Advanced';
 }
 
-function formatTime(minutes: number) {
-  if (minutes >= 1440) return `${Math.round(minutes / 60)} Hours`;
+function formatTime(minutes: number, isIs: boolean) {
+  if (!minutes || minutes <= 0) return isIs ? 'Engin' : 'None';
+  if (minutes >= 1440) {
+    const hours = Math.round(minutes / 60);
+    return isIs ? `${hours} klst.` : `${hours} hrs`;
+  }
   if (minutes >= 60) {
     const h = Math.floor(minutes / 60);
     const m = minutes % 60;
-    return m > 0 ? `${h}h ${m}m` : `${h} Hours`;
+    if (isIs) return m > 0 ? `${h} klst. ${m} mín.` : `${h} klst.`;
+    return m > 0 ? `${h}h ${m}m` : `${h} hrs`;
   }
-  return `${minutes} Mins`;
+  return isIs ? `${minutes} mín.` : `${minutes} min`;
 }
 
 export default async function RecipePage({ params }: { params: Promise<{ slug: string, locale: string }> }) {
@@ -110,8 +115,8 @@ export default async function RecipePage({ params }: { params: Promise<{ slug: s
                 <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
                   {isIs ? 'Undirbúningur' : 'Prep Time'}
                 </span>
-                <span className="text-lg font-bold text-(--color-text-primary)">
-                  {formatTime(recipe.prep_time_min)}
+                <span className="text-lg font-bold text-(--color-text-primary) tabular-nums">
+                  {formatTime(recipe.prep_time_min, isIs)}
                 </span>
               </div>
               <div className="flex flex-col items-center py-6 gap-2">
@@ -119,8 +124,8 @@ export default async function RecipePage({ params }: { params: Promise<{ slug: s
                 <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
                   {isIs ? 'Hvíld' : 'Rest Time'}
                 </span>
-                <span className="text-lg font-bold text-(--color-text-primary)">
-                  {formatTime(recipe.rest_time_min || 0)}
+                <span className="text-lg font-bold text-(--color-text-primary) tabular-nums">
+                  {formatTime(recipe.rest_time_min || 0, isIs)}
                 </span>
               </div>
               <div className="flex flex-col items-center py-6 gap-2">

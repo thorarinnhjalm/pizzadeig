@@ -7,9 +7,11 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   async redirects() {
     return [
-      // Legacy shop URL still earning impressions in Google (44 impr, pos 10 in GSC)
-      { source: '/budin', destination: '/is/vorur', permanent: true },
-      { source: '/:locale(is|en)/budin', destination: '/:locale/vorur', permanent: true },
+      // Legacy shop URLs redirected cleanly to recipes (shop page removed)
+      { source: '/budin', destination: '/is/uppskriftir', permanent: true },
+      { source: '/:locale(is|en)/budin', destination: '/:locale/uppskriftir', permanent: true },
+      { source: '/vorur', destination: '/is/uppskriftir', permanent: true },
+      { source: '/:locale(is|en)/vorur', destination: '/:locale/uppskriftir', permanent: true },
       // Restaurants removed after the 2026-08 content audit (closed or non-existent).
       // They still hold Google impressions, so send that traffic to the list instead of a 404.
       {
