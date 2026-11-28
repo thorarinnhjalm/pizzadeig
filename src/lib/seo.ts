@@ -83,6 +83,8 @@ export function restaurantJsonLd(restaurant: Restaurant, locale: string, menuIte
     '@context': 'https://schema.org',
     '@type': 'Restaurant',
     name: restaurant.name,
+    description: locale === 'is' ? restaurant.description_is : (restaurant.description_en || restaurant.description_is),
+    servesCuisine: 'Pizza',
     image: restaurant.image_urls,
     '@id': `${SITE_URL}/${locale}/stadir/${encodeURIComponent(restaurant.slug)}`,
     url: `${SITE_URL}/${locale}/stadir/${encodeURIComponent(restaurant.slug)}`,

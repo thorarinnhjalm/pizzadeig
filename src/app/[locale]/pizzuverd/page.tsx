@@ -617,6 +617,33 @@ export default async function PizzuverdPage({ params }: { params: Promise<{ loca
             </li>
           </ul>
         </section>
+
+        <section className="mt-10 p-6 rounded-2xl bg-secondary border border-(--color-border-light) flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 className="font-display text-lg font-bold text-foreground">
+              {isIs ? 'Að skipuleggja pizzuveislu?' : 'Planning a pizza party?'}
+            </h2>
+            <p className="text-sm text-(--color-text-secondary)">
+              {isIs
+                ? 'Reiknaðu út nákvæman fjölda pizza og áætlaðan kostnað miðað við fjölda gesta.'
+                : 'Calculate the exact number of pizzas and estimated cost for your guest count.'}
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <Link
+              href="/veislureiknivel"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary/90 transition-colors"
+            >
+              {isIs ? 'Opna veislureiknivél' : 'Open party calculator'}
+            </Link>
+            <Link
+              href="/besta-pizzan-i-reykjavik"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-background border border-(--color-border-light) text-foreground text-sm font-semibold hover:border-primary/40 transition-colors"
+            >
+              {isIs ? 'Besta pizzan í Reykjavík' : 'Best pizza in Reykjavík'}
+            </Link>
+          </div>
+        </section>
       </div>
     </main>
   );

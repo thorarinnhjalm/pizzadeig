@@ -36,6 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/besta-pizzan-i-reykjavik', changeFrequency: 'monthly' as const, priority: 0.85 },
     { path: '/leidbeiningar', changeFrequency: 'monthly' as const, priority: 0.85 },
     { path: '/deigreiknivel', changeFrequency: 'monthly' as const, priority: 0.85 },
+    { path: '/veislureiknivel', changeFrequency: 'monthly' as const, priority: 0.85 },
     { path: '/topplisti', changeFrequency: 'weekly' as const, priority: 0.8 },
     { path: '/um-okkur', changeFrequency: 'monthly' as const, priority: 0.5 },
     { path: '/tengilidir', changeFrequency: 'yearly' as const, priority: 0.3 },

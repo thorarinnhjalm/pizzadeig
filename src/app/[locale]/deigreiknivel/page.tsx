@@ -141,6 +141,15 @@ export default async function DoughPlannerPage({
               ))}
             </dl>
           </div>
+
+          <div className="pt-4 border-t border-(--color-border-light) flex flex-wrap gap-5 text-sm font-semibold">
+            <Link href="/veislureiknivel" className="text-primary hover:underline">
+              {isIs ? 'Óviss hversu margar pizzur þarf? Prófaðu veislureiknivélina →' : 'Not sure how many pizzas you need? Try the party calculator →'}
+            </Link>
+            <Link href="/leidbeiningar" className="text-primary hover:underline">
+              {isIs ? 'Lesa leiðbeiningar um gerjun og hveiti →' : 'Read guides on fermentation and flour →'}
+            </Link>
+          </div>
         </section>
       </div>
     </main>

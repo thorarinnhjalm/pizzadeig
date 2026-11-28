@@ -1,11 +1,11 @@
 import { getTranslations } from 'next-intl/server';
 import Image from 'next/image';
 import { Link } from '@/i18n/routing';
-import { ChevronRight, Clock, BarChart3 } from 'lucide-react';
+import { ChevronRight, Clock, BarChart3, Calculator, Users, BookOpen, MapPin } from 'lucide-react';
 import { BirtingurAdSlot } from '@/components/ads/BirtingurAdSlot';
 import { BIRTINGUR_SLOTS } from '@/components/ads/birtingurSlots';
 import { Recipe } from '@/types/recipe';
-import { localeAlternates } from '@/lib/seo';
+import { localeAlternates, safeJsonLd } from '@/lib/seo';
 import { mockRecipes } from '@/lib/mockData';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -40,6 +40,57 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const t = await getTranslations('Index');
   const popularRecipes = await getPopularRecipes();
   const isIs = locale === 'is';
+
+  const homeFaqs = isIs
+    ? [
+        {
+          q: 'Hvað gerir pizzadeig virkilega gott?',
+          a: 'Fjögur einföld hráefni — gott próteinríkt hveiti (Tipo 00 eða brauðhveiti), 62–68% vatn, 2,5–3% sjávarsalt og lítið ger — ásamt 24–48 klst. kaldhefun í ísskáp. Kaldhefunin gefur loftkennda skorpu, dýpra bragð og auðveldari meltingu.',
+        },
+        {
+          q: 'Hversu lengi á pizzadeig að hefast?',
+          a: 'Fyrir besta bragð og áferð skaltu kaldhefa deigið í ísskáp við 4 °C í 24–72 klukkustundir. Ef tíminn er naumur dugar 2–4 klst. hefun við stofuhita með örlítið meira geri.',
+        },
+        {
+          q: 'Hvaða hveiti er best í pizzadeig?',
+          a: 'Tipo 00 hveiti með 12–13% próteini er best í mjög heitan pizzaofn (400–480 °C). Í venjulegum heimilisofni (250–275 °C) skilar sterkt brauðhveiti (12–14% prótein) eða 50/50 blanda af Tipo 00 og brauðhveiti oft betri brúnun og stökkari botni.',
+        },
+        {
+          q: 'Hversu mikið deig þarf í eina pizzu?',
+          a: 'Ein 12 tommu (30 cm) napólítönsk pizza notar um 250 g deigkúlu. Fyrir 14 tommu (35 cm) heimilisofnapizzu hentar 280–320 g kúla, og fyrir 16 tommu (40 cm) pizzu 380–420 g.',
+        },
+      ]
+    : [
+        {
+          q: 'What makes great pizza dough?',
+          a: 'Four simple ingredients — high-protein flour (Tipo 00 or bread flour), 62–68% water, 2.5–3% sea salt, and a small amount of yeast — paired with 24–48 hours of cold fermentation in the fridge. Cold fermentation builds an airy crust, deeper flavor, and easier digestion.',
+        },
+        {
+          q: 'How long should pizza dough ferment?',
+          a: 'For the best flavor and texture, cold-ferment the dough in the fridge at 4 °C for 24–72 hours. If you are short on time, a 2–4 hour room-temperature rise with slightly more yeast still works well.',
+        },
+        {
+          q: 'Which flour is best for pizza dough?',
+          a: 'Tipo 00 flour with 12–13% protein excels in very hot pizza ovens (400–480 °C). In a standard home oven (250–275 °C), strong bread flour (12–14% protein) or a 50/50 blend of Tipo 00 and bread flour often browns better and yields a crisper base.',
+        },
+        {
+          q: 'How much dough do I need per pizza?',
+          a: 'A 12-inch (30 cm) Neapolitan pizza uses about a 250 g dough ball. For a 14-inch (35 cm) home-oven pizza use 280–320 g, and for a 16-inch (40 cm) pizza use 380–420 g.',
+        },
+      ];
+
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: homeFaqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  };
   
   return (
     <main className="flex-1 flex flex-col w-full">
@@ -209,6 +260,131 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 </Link>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== TOOLS & GUIDES HUB (internal link equity + utility) ===== */}
+      <section className="py-20 bg-background border-t border-(--color-border-light)">
+        <div className="container mx-auto px-4">
+          <div className="max-w-2xl mb-12">
+            <span className="inline-block text-xs font-bold uppercase tracking-widest text-primary mb-2">
+              {isIs ? 'Verkfæri og ítarefni' : 'Tools & Resources'}
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3">
+              {isIs ? 'Allt sem þú þarft fyrir pizzukvöldið' : 'Everything you need for pizza night'}
+            </h2>
+            <p className="text-(--color-text-secondary)">
+              {isIs
+                ? 'Reiknaðu nákvæmt deig í grömmum, áætlaðu fjölda pizza fyrir veisluna eða finndu besta pizzustaðinn á Íslandi.'
+                : 'Calculate exact dough weights in grams, plan how many pizzas you need for a party, or find the best pizzerias in Iceland.'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <Link
+              href="/deigreiknivel"
+              className="group p-6 rounded-2xl bg-secondary/60 border border-(--color-border-light) hover:border-primary/40 hover:shadow-md transition-all flex flex-col"
+            >
+              <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4 group-hover:bg-primary group-hover:text-white transition-colors">
+                <Calculator className="w-5 h-5" />
+              </div>
+              <h3 className="text-lg font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+                {isIs ? 'Deigreiknivél' : 'Dough Calculator'}
+              </h3>
+              <p className="text-sm text-(--color-text-secondary) leading-relaxed flex-1">
+                {isIs
+                  ? 'Reiknaðu nákvæmlega hveiti, vatn, salt og ger í grömmum fyrir 1 til 12 pizzur.'
+                  : 'Calculate exact flour, water, salt, and yeast in grams for 1 to 12 pizzas.'}
+              </p>
+              <span className="mt-4 inline-flex items-center text-xs font-bold text-primary">
+                {isIs ? 'Opna reiknivél' : 'Open calculator'} <ChevronRight className="w-4 h-4 ml-0.5" />
+              </span>
+            </Link>
+
+            <Link
+              href="/veislureiknivel"
+              className="group p-6 rounded-2xl bg-secondary/60 border border-(--color-border-light) hover:border-primary/40 hover:shadow-md transition-all flex flex-col"
+            >
+              <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4 group-hover:bg-primary group-hover:text-white transition-colors">
+                <Users className="w-5 h-5" />
+              </div>
+              <h3 className="text-lg font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+                {isIs ? 'Veislureiknivél' : 'Pizza Party Calculator'}
+              </h3>
+              <p className="text-sm text-(--color-text-secondary) leading-relaxed flex-1">
+                {isIs
+                  ? 'Að halda pizzuveislu? Reiknaðu hversu margar pizzur og deigkúlur þarf miðað við fjölda gesta.'
+                  : 'Hosting a pizza night? Calculate how many pizzas and dough balls you need for your guest count.'}
+              </p>
+              <span className="mt-4 inline-flex items-center text-xs font-bold text-primary">
+                {isIs ? 'Reikna veislu' : 'Plan your party'} <ChevronRight className="w-4 h-4 ml-0.5" />
+              </span>
+            </Link>
+
+            <Link
+              href="/leidbeiningar"
+              className="group p-6 rounded-2xl bg-secondary/60 border border-(--color-border-light) hover:border-primary/40 hover:shadow-md transition-all flex flex-col"
+            >
+              <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4 group-hover:bg-primary group-hover:text-white transition-colors">
+                <BookOpen className="w-5 h-5" />
+              </div>
+              <h3 className="text-lg font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+                {isIs ? 'Leiðbeiningar um deig' : 'Dough Guides'}
+              </h3>
+              <p className="text-sm text-(--color-text-secondary) leading-relaxed flex-1">
+                {isIs
+                  ? 'Hveitival (Tipo 00 vs. brauðhveiti), kaldhefun, vökvahlutfall og bökun í heimilisofni.'
+                  : 'Flour selection (Tipo 00 vs. bread flour), cold fermentation, hydration, and home-oven baking.'}
+              </p>
+              <span className="mt-4 inline-flex items-center text-xs font-bold text-primary">
+                {isIs ? 'Lesa leiðbeiningar' : 'Read guides'} <ChevronRight className="w-4 h-4 ml-0.5" />
+              </span>
+            </Link>
+
+            <Link
+              href="/besta-pizzan-i-reykjavik"
+              className="group p-6 rounded-2xl bg-secondary/60 border border-(--color-border-light) hover:border-primary/40 hover:shadow-md transition-all flex flex-col"
+            >
+              <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4 group-hover:bg-primary group-hover:text-white transition-colors">
+                <MapPin className="w-5 h-5" />
+              </div>
+              <h3 className="text-lg font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+                {isIs ? 'Besta pizzan í Reykjavík' : 'Best Pizza in Reykjavík'}
+              </h3>
+              <p className="text-sm text-(--color-text-secondary) leading-relaxed flex-1">
+                {isIs
+                  ? 'Yfirlit yfir bestu pizzustaðina, verðsamanburð og matseðla á höfuðborgarsvæðinu og um allt land.'
+                  : 'Curated guide to the best pizzerias, live price comparisons, and menus across Reykjavík and Iceland.'}
+              </p>
+              <span className="mt-4 inline-flex items-center text-xs font-bold text-primary">
+                {isIs ? 'Skoða leiðarvísi' : 'Read the guide'} <ChevronRight className="w-4 h-4 ml-0.5" />
+              </span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== FAQ SECTION (targets "pizzadeig" & "pizzadeig uppskrift") ===== */}
+      <section className="py-16 bg-(--color-bg-secondary) border-t border-(--color-border-light)">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(faqJsonLd) }}
+        />
+        <div className="container mx-auto px-4 max-w-4xl">
+          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-8">
+            {isIs ? 'Spurt og svarað um pizzadeig' : 'Frequently Asked Questions about Pizza Dough'}
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {homeFaqs.map((item) => (
+              <div
+                key={item.q}
+                className="p-6 rounded-2xl bg-background border border-(--color-border-light)"
+              >
+                <h3 className="font-bold text-foreground mb-2 text-base">{item.q}</h3>
+                <p className="text-sm text-(--color-text-secondary) leading-relaxed">{item.a}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

@@ -21,8 +21,10 @@ export function Navbar() {
   const navLinks = [
     { href: '/uppskriftir', label: isIs ? 'Uppskriftir' : 'Recipes' },
     { href: '/deigreiknivel', label: isIs ? 'Reiknivél' : 'Calculator' },
+    { href: '/leidbeiningar', label: isIs ? 'Leiðbeiningar' : 'Guides' },
     { href: '/stadir', label: isIs ? 'Staðir' : 'Restaurants' },
-    { href: '/stilar', label: isIs ? 'Stílar' : 'Mastery' },
+    { href: '/pizzuverd', label: isIs ? 'Pizzuverð' : 'Prices' },
+    { href: '/stilar', label: isIs ? 'Stílar' : 'Styles' },
   ];
 
   return (

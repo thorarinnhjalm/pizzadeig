@@ -3,10 +3,12 @@ import { db } from '@/lib/firebase';
 import { collection, query, where, getDocs, limit, orderBy } from 'firebase/firestore';
 import { Restaurant, MenuItem } from '@/types/restaurant';
 import Image from 'next/image';
-import { MapPin, Phone, Globe, Clock, Pizza, BadgeCheck } from 'lucide-react';
+import { Link } from '@/i18n/routing';
+import { MapPin, Phone, Globe, Clock, Pizza, BadgeCheck, ChevronRight } from 'lucide-react';
 import { Map } from '@/components/restaurants/Map';
 import { mockRestaurants, mockMenuItems } from '@/lib/mockData';
-import { restaurantJsonLd, localeAlternates, safeJsonLd, decodeSlug } from '@/lib/seo';
+import { restaurantJsonLd, localeAlternates, safeJsonLd, decodeSlug, SITE_URL } from '@/lib/seo';
+import { ICELAND_CITIES, matchesCity } from '@/lib/icelandCities';
 import { ReviewList } from '@/components/community/ReviewList';
 import { ReviewForm } from '@/components/community/ReviewForm';
 
@@ -86,13 +88,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
   const isIs = locale === 'is';
   const namePlace = [restaurant.name, restaurant.city].filter(Boolean).join(' ');
+  const menuYear = restaurant.menu_verified_at?.slice(0, 4) || '2026';
   const title = isIs
     ? formattedMin
-      ? `${namePlace} — Matseðill og verð (frá ${formattedMin} kr.) | Pizzadeig.is`
-      : `${namePlace} — Matseðill, verð og opnunartímar | Pizzadeig.is`
+      ? `${namePlace} — Matseðill & verð ${menuYear} (frá ${formattedMin} kr.) | Pizzadeig.is`
+      : `${namePlace} — Matseðill, verð & opnunartímar ${menuYear} | Pizzadeig.is`
     : formattedMin
-      ? `${namePlace} — Menu & Prices (from ${formattedMin} ISK) | Pizzadeig.is`
-      : `${namePlace} — Menu, Prices & Opening Hours | Pizzadeig.is`;
+      ? `${namePlace} — Menu & Prices ${menuYear} (from ${formattedMin} ISK) | Pizzadeig.is`
+      : `${namePlace} — Menu, Prices & Opening Hours ${menuYear} | Pizzadeig.is`;
   const description = formattedMin
     ? isIs
       ? `${restaurant.name}, ${restaurant.address}, ${restaurant.city}. Uppfærður matseðill með ${pizzaItems.length} pizzum frá ${formattedMin} kr. — opnunartímar og staðsetning.`
@@ -148,8 +151,70 @@ export default async function RestaurantDetailPage({ params }: { params: Promise
   if (!restaurant) notFound();
 
   const menuItems = await getMenu(restaurant.id, slug);
+  const pizzaItems = menuItems.filter(
+    m => typeof m.price === 'number' && m.price > 0 && m.category !== 'Brauð' && m.category !== 'Eftirréttir'
+  );
+  const minPrice = pizzaItems.length > 0 ? Math.min(...pizzaItems.map(m => m.price)) : null;
+  const maxPrice = pizzaItems.length > 0 ? Math.max(...pizzaItems.map(m => m.price)) : null;
+  const matchedCity = ICELAND_CITIES.find(c => matchesCity(restaurant.city, c));
 
   const jsonLd = restaurantJsonLd(restaurant, locale, menuItems);
+
+  const breadcrumbItems = [
+    { name: isIslandic ? 'Heim' : 'Home', url: `${SITE_URL}/${locale}` },
+    { name: isIslandic ? 'Pizzustaðir' : 'Pizza Restaurants', url: `${SITE_URL}/${locale}/stadir` },
+    ...(matchedCity
+      ? [{ name: matchedCity.name, url: `${SITE_URL}/${locale}/stadir/svaedi/${matchedCity.slug}` }]
+      : []),
+    { name: restaurant.name, url: `${SITE_URL}/${locale}/stadir/${encodeURIComponent(slug)}` },
+  ];
+
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbItems.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+
+  const placeFaqs: { q: string; a: string }[] = [];
+  if (minPrice && maxPrice) {
+    const fMin = minPrice.toLocaleString('is-IS');
+    const fMax = maxPrice.toLocaleString('is-IS');
+    placeFaqs.push({
+      q: isIslandic
+        ? `Hvað kostar pizza hjá ${restaurant.name}?`
+        : `What does a pizza cost at ${restaurant.name}?`,
+      a: isIslandic
+        ? `Pizzur á matseðli ${restaurant.name} kosta frá ${fMin} kr. og upp í ${fMax} kr. (${pizzaItems.length} pizzur skráðar).`
+        : `Pizzas on the ${restaurant.name} menu start at ${fMin} ISK and go up to ${fMax} ISK (${pizzaItems.length} pizzas listed).`,
+    });
+  }
+  if (restaurant.address) {
+    placeFaqs.push({
+      q: isIslandic
+        ? `Hvar er ${restaurant.name} staðsett?`
+        : `Where is ${restaurant.name} located?`,
+      a: isIslandic
+        ? `${restaurant.name} er staðsett á ${restaurant.address}, ${[restaurant.postal_code, restaurant.city].filter(Boolean).join(' ')}.`
+        : `${restaurant.name} is located at ${restaurant.address}, ${[restaurant.postal_code, restaurant.city].filter(Boolean).join(' ')}.`,
+    });
+  }
+
+  const faqJsonLd = placeFaqs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: placeFaqs.map(item => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: { '@type': 'Answer', text: item.a },
+        })),
+      }
+    : null;
 
   return (
     <main className="flex-1 bg-background">
@@ -157,6 +222,16 @@ export default async function RestaurantDetailPage({ params }: { params: Promise
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}
+      />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(faqJsonLd) }}
+        />
+      )}
       {/* Cover Image */}
       <div className="relative w-full h-[50vh] min-h-[400px]">
         <Image 
@@ -177,7 +252,7 @@ export default async function RestaurantDetailPage({ params }: { params: Promise
                   </span>
                   {restaurant.is_verified && (
                     <span className="flex items-center text-(--color-green) bg-white px-2 py-1 rounded-full text-xs font-bold shadow-md">
-                      <BadgeCheck className="w-4 h-4 mr-1" /> Vottaður
+                      <BadgeCheck className="w-4 h-4 mr-1" /> {isIslandic ? 'Vottaður' : 'Verified'}
                     </span>
                   )}
                 </div>
@@ -200,11 +275,34 @@ export default async function RestaurantDetailPage({ params }: { params: Promise
         </div>
       </div>
 
-      <div className="container mx-auto px-4 py-16 grid grid-cols-1 lg:grid-cols-3 gap-12">
+      {/* Breadcrumb bar */}
+      <div className="border-b border-(--color-border-light) bg-secondary/40">
+        <nav aria-label="Breadcrumb" className="container mx-auto px-4 py-3 flex flex-wrap items-center gap-1.5 text-xs text-(--color-text-secondary)">
+          <Link href="/" className="hover:text-primary transition-colors">
+            {isIslandic ? 'Heim' : 'Home'}
+          </Link>
+          <ChevronRight className="w-3.5 h-3.5 opacity-60" />
+          <Link href="/stadir" className="hover:text-primary transition-colors">
+            {isIslandic ? 'Pizzustaðir' : 'Pizza Restaurants'}
+          </Link>
+          {matchedCity && (
+            <>
+              <ChevronRight className="w-3.5 h-3.5 opacity-60" />
+              <Link href={`/stadir/svaedi/${matchedCity.slug}`} className="hover:text-primary transition-colors">
+                {matchedCity.name}
+              </Link>
+            </>
+          )}
+          <ChevronRight className="w-3.5 h-3.5 opacity-60" />
+          <span className="text-foreground font-medium">{restaurant.name}</span>
+        </nav>
+      </div>
+
+      <div className="container mx-auto px-4 py-12 grid grid-cols-1 lg:grid-cols-3 gap-12">
         <div className="lg:col-span-2 space-y-16">
            <section>
               <h2 className="text-3xl font-bold text-foreground mb-8 border-b pb-4">
-                 Matseðill
+                 {isIslandic ? 'Matseðill' : 'Menu'}
               </h2>
               {menuItems.length > 0 ? (
                 <div className="text-sm text-(--color-text-tertiary) mb-8 -mt-4 space-y-1">
@@ -325,9 +423,35 @@ export default async function RestaurantDetailPage({ params }: { params: Promise
              </section>
            )}
 
+           {placeFaqs.length > 0 && (
+             <section>
+               <h2 className="text-2xl font-bold text-foreground mb-6 border-b pb-4">
+                 {isIslandic ? `Spurt og svarað um ${restaurant.name}` : `FAQ about ${restaurant.name}`}
+               </h2>
+               <div className="space-y-4">
+                 {placeFaqs.map(item => (
+                   <div key={item.q} className="p-5 rounded-2xl bg-secondary/50 border border-(--color-border-light)">
+                     <h3 className="font-bold text-foreground mb-1.5">{item.q}</h3>
+                     <p className="text-sm text-(--color-text-secondary) leading-relaxed">{item.a}</p>
+                   </div>
+                 ))}
+               </div>
+               <div className="mt-5 flex flex-wrap gap-4 text-sm font-semibold">
+                 <Link href="/pizzuverd" className="text-primary hover:underline">
+                   {isIslandic ? 'Berðu saman pizzuverð á Íslandi →' : 'Compare pizza prices across Iceland →'}
+                 </Link>
+                 {matchedCity && (
+                   <Link href={`/stadir/svaedi/${matchedCity.slug}`} className="text-primary hover:underline">
+                     {isIslandic ? `Fleiri pizzustaðir ${matchedCity.inPhrase_is} →` : `More pizza places in ${matchedCity.name} →`}
+                   </Link>
+                 )}
+               </div>
+             </section>
+           )}
+
            <section>
               <h2 className="text-3xl font-bold text-foreground mb-8 border-b pb-4">
-                 Umsagnir
+                 {isIslandic ? 'Umsagnir' : 'Reviews'}
               </h2>
               <ReviewForm targetId={restaurant.id} targetType="restaurant" locale={locale as 'is' | 'en'} />
               <div className="mt-12">
@@ -338,7 +462,7 @@ export default async function RestaurantDetailPage({ params }: { params: Promise
         
         <div className="space-y-8">
            <div className="bg-card p-8 rounded-2xl border border-border shadow-sm">
-             <h3 className="text-xl font-bold mb-6 text-foreground">Upplýsingar</h3>
+             <h3 className="text-xl font-bold mb-6 text-foreground">{isIslandic ? 'Upplýsingar' : 'Information'}</h3>
              <ul className="space-y-4 text-muted-foreground">
                <li className="flex items-start">
                  <MapPin className="w-5 h-5 text-primary mr-3 shrink-0 mt-0.5" />
@@ -353,7 +477,7 @@ export default async function RestaurantDetailPage({ params }: { params: Promise
                {restaurant.website && (
                  <li className="flex items-center">
                    <Globe className="w-5 h-5 text-primary mr-3 shrink-0" />
-                   <a href={restaurant.website} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">Vefsíða</a>
+                   <a href={restaurant.website} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">{isIslandic ? 'Vefsíða' : 'Website'}</a>
                  </li>
                )}
                <li className="flex items-start">
