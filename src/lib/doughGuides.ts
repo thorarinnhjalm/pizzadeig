@@ -290,6 +290,120 @@ export const DOUGH_GUIDES: DoughGuide[] = [
     ],
     relatedRecipeSlugs: ['sannkallad-napoli-deig', 'new-york-deig', 'romverskt-al-taglio-deig', 'surdeigs-pizza-deig'],
   },
+  {
+    slug: 'algeng-mistok-pizzadeig',
+    title_is: '7 algengustu mistökin við pizzadeig — og hvernig á að laga þau',
+    title_en: '7 Common Pizza Dough Mistakes — And How to Fix Them',
+    seo_title_is: 'Af hverju rifnar, klístrast eða lyftist pizzadeig ekki? 7 lausnir | Pizzadeig.is',
+    seo_title_en: 'Why Does Pizza Dough Tear, Stick, or Fail to Rise? 7 Fixes | Pizzadeig.is',
+    description_is: 'Rifnar pizzadeigið, dregst saman, klístrast á spaðann eða verður botninn blautur og linur? Hér eru 7 algengustu mistökin og skýrar lausnir.',
+    description_en: 'Does your pizza dough tear, spring back, stick to the peel, or turn out soggy? Here are the 7 most common pizza dough mistakes and exact fixes.',
+    answerFirst_is:
+      'Flest vandamál við pizzadeig stafa af þremur atriðum: köldu deigi beint úr ísskáp (veldur því að það dregst saman), of miklu vatni miðað við prótein í hveitinu (veldur klístruðu deigi) eða of lágum ofnhita og of mikilli sósu (veldur linum botni). Hér að neðan sérðu nákvæma lausn við hverju vandamáli.',
+    answerFirst_en:
+      'Most pizza dough problems come down to three causes: stretching cold dough straight from the fridge (causing spring-back), too much water for your flour protein (causing sticky dough), or underheated ovens and heavy sauce (causing soggy crusts). Below is the exact fix for each issue.',
+    readTime_is: '4 mín. lestur',
+    readTime_en: '4 min read',
+    sections: [
+      {
+        heading_is: '1. Deigið dregst alltaf til baka þegar ég teygi það',
+        heading_en: '1. The dough keeps springing back when I stretch it',
+        body_is:
+          'Glútenið er of kalt eða of spennt. Taktu deigkúlurnar út úr ísskápnum **2–3 klukkustundum** fyrir bakstur (3–4 klst. í köldu eldhúsi) svo þær nái 18–20 °C. Ef deigið streitist enn á móti skaltu leggja klút yfir það í 15 mínútur og halda svo áfram.',
+        body_en:
+          'The gluten is too cold or too tight. Pull your dough balls out of the fridge **2–3 hours** before baking (3–4 hours in a cool kitchen) until they reach 18–20 °C. If the dough still resists, cover it for 15 minutes to let the gluten relax and try again.',
+      },
+      {
+        heading_is: '2. Deigið rifnar í miðjunni',
+        heading_en: '2. The dough tears in the middle',
+        body_is:
+          'Algengustu orsakirnar eru **of stutt hnoðun** (glútennetið er veikt), **of veik hveititegund** (<11% prótein) eða **ofhefun** (deigið hefur staðið of lengi í hlýju og glútenið brotnað niður). Notaðu hveiti með 12–13% próteini, hnoðaðu í 10–12 mínútur og notaðu minna ger við langa kaldhefun.',
+        body_en:
+          'Common causes are **under-kneading** (weak gluten network), **low-protein flour** (<11% protein), or **over-proofing** (the dough fermented too long in a warm room and gluten broke down). Use 12–13% protein flour, knead 10–12 minutes, and reduce yeast for long cold ferments.',
+      },
+      {
+        heading_is: '3. Pizzan festist á spaðanum við innsetningu',
+        heading_en: '3. The pizza sticks to the peel on launch',
+        body_is:
+          'Notaðu **tréspaða** (ekki málm) til að bera pizzuna inn, stráðu grófu **semolina-mjöli** undir botninn og hristu spaðann létt áður en þú setur áleggið á — og aftur rétt áður en hún fer í ofninn. Ef hún festist skaltu lyfta brúninni og blása varlega undir hana.',
+        body_en:
+          'Launch from a **wooden peel** (not metal), dust the peel with coarse **semolina flour**, and give the dough a quick shake before topping — and again right before launching. If a spot sticks, lift the edge and puff a little air underneath.',
+      },
+      {
+        heading_is: '4. Botninn er hvítur og linur (ekki stökkur)',
+        heading_en: '4. The crust is pale and soggy instead of crisp',
+        body_is:
+          'Ofninn er ekki nógu heitur eða of mikil sósa/votur ostur er á pizzunni. Forhitaðu 6 mm bökunarstál við 250–275 °C í 45 mínútur, notaðu aðeins 70–80 g af þykkri tómatsósu á 30 cm pizzu og láttu ferskan mozzarella renna af sér í sigti í 30 mínútur.',
+        body_en:
+          'Either the baking surface is underheated or the toppings are too wet. Preheat a 6 mm baking steel at 250–275 °C for 45 minutes, keep tomato sauce to 70–80 g per 12-inch pizza, and drain fresh mozzarella in a sieve for 30 minutes.',
+      },
+    ],
+    faqs: [
+      {
+        q_is: 'Af hverju lyftist pizzadeigið mitt alls ekki?',
+        a_is: 'Yfirleitt er gerið útrunnið, vatnið var of heitt (yfir 45 °C drepur ger) eða saltið var sett beint ofan á gerið. Prófaðu gerið í volgu vatni (30 °C) með klípu af sykri — það á að freyða innan 10 mínútna.',
+        q_en: 'Why did my pizza dough not rise at all?',
+        a_en: 'Usually the yeast is expired, the water was too hot (above 45 °C kills yeast), or salt touched the yeast directly. Proof your yeast in 30 °C water with a pinch of sugar — it should foam within 10 minutes.',
+      },
+      {
+        q_is: 'Hvað geri ég ef deigið er allt of blautt og klístrað?',
+        a_is: 'Ekki bæta strax við miklu hveiti! Leyfðu deiginu að hvíla í 20 mínútur (autolyse) og gerðu 2–3 sett af „stretch and fold“ brotum með rökum höndum á 15 mínútna fresti — það herðir glútenið og dregur úr klístrinu.',
+        q_en: 'What if my dough is way too wet and sticky?',
+        a_en: 'Resist dumping in extra flour right away. Let the dough rest 20 minutes (autolyse) and perform 2–3 sets of stretch-and-folds with wet hands every 15 minutes to build tension and eliminate stickiness.',
+      },
+    ],
+    relatedRecipeSlugs: ['24-tima-kaldhefad-pizzadeig', 'sannkallad-napoli-deig', 'fljotlegt-pizzadeig'],
+  },
+  {
+    slug: 'pizzasosa-leidbeiningar',
+    title_is: 'Fullkomin pizzasósa — hrá vs. soðin, San Marzano og krydd',
+    title_en: 'Perfect Pizza Sauce Guide — Raw vs. Cooked, San Marzano & Seasoning',
+    seo_title_is: 'Besta pizzasósan — hrá vs. soðin, San Marzano tómatar og hlutföll | Pizzadeig.is',
+    seo_title_en: 'Best Homemade Pizza Sauce Guide: Raw vs. Cooked & San Marzano Tomatoes | Pizzadeig.is',
+    description_is: 'Á að sjóða pizzasósu eða nota hana hráa? Lærðu muninn á napólítanskri San Marzano sósu og New York sósu, nákvæmt salthlutfall og hversu mikil sósa fer á hverja pizzu.',
+    description_en: 'Should you cook pizza sauce or keep it raw? Learn the difference between Neapolitan San Marzano sauce and New York sauce, exact salt ratios, and how much sauce to use.',
+    answerFirst_is:
+      'Í ekta napólítanska pizzu á **aldrei að sjóða sósuna** — þú kreistir heila San Marzano tómata í höndunum (eða maukar stutt) með 1% sjávarsalti (4 g á 400 g dós) og ferskri basilíku; sósan eldast inni í ofninum. Fyrir New York eða Detroit pizzu í heimilisofni hentar hins vegar þykkari, léttsoðin sósa með hvítlauk, óreganó og ólífuolíu.',
+    answerFirst_en:
+      'For authentic Neapolitan pizza, **never cook the sauce** — hand-crush whole San Marzano tomatoes with 1% fine sea salt (4 g per 400 g can) and fresh basil; the oven cooks it in 90 seconds. For New York or Detroit pizza in a home oven, a thicker, briefly simmered sauce with garlic, oregano, and olive oil works best.',
+    readTime_is: '3 mín. lestur',
+    readTime_en: '3 min read',
+    sections: [
+      {
+        heading_is: 'Hrá sósa vs. soðin sósa — hvora á ég að velja?',
+        heading_en: 'Raw sauce vs. cooked sauce — which should I choose?',
+        body_is:
+          '• **Hrá sósa (Napólí & 24 klst. heimabakstur):** Skilar fersku, björtu tómatabragði án þess að verða súr eða brennd. Aðeins heilir plómutómatar, 1% salt og örlítil basilíka.\n• **Léttsoðin sósa (New York & Detroit):** Þegar þú vilt dýpri, sætari og þykkari sósu sem lekur ekki niður í deigið. Láttu malla við vægan hita í 15–20 mínútur með hvítlauk, óreganó og smá ólífuolíu.',
+        body_en:
+          '• **Raw sauce (Neapolitan & 24h home bakes):** Delivers bright, fresh tomato flavor that never tastes metallic or over-reduced. Just whole plum tomatoes, 1% sea salt, and fresh basil.\n• **Simmered sauce (New York & Detroit):** Ideal when you want a thicker, richer sauce that will not soak the crust. Simmer gently for 15–20 minutes with garlic, oregano, and olive oil.',
+      },
+      {
+        heading_is: 'Aldrei ofmauka tómatafræin',
+        heading_en: 'Never over-blend the tomato seeds',
+        body_is:
+          'Ef þú notar töfrasprota á fullum hraða brotna fræin í tómötunum og gefa beiskt, appelsínugult bragð. Kreistu tómatana frekar í höndunum, notaðu kartöflustappara eða láttu töfrasprotann aðeins ganga í 2–3 stutta kippi.',
+        body_en:
+          'Running an immersion blender at full speed shatters tomato seeds, turning the sauce bitter and orange. Crush whole tomatoes by hand, use a potato masher, or pulse just 2–3 times.',
+      },
+      {
+        heading_is: 'Hversu mikil sósa fer á eina pizzu?',
+        heading_en: 'How much sauce goes on one pizza?',
+        body_is:
+          'Minna er meira! Á 12 tommu (30 cm) pizzu duga **70–85 g** (ein lítil ausa). Á 14 tommu pizzu **95–110 g**. Ein 400 g dós af San Marzano tómötum dugar því nákvæmlega á 4–5 pizzur.',
+        body_en:
+          'Less is more! A 12-inch (30 cm) pizza only needs **70–85 g** (one small ladle), and a 14-inch pizza needs **95–110 g**. One 400 g can of San Marzano tomatoes cleanly tops 4–5 pizzas.',
+      },
+    ],
+    faqs: [
+      {
+        q_is: 'Þarf sykur í pizzasósu?',
+        a_is: 'Ekki ef þú notar góða ítalska plómutómata (eins og Mutti eða San Marzano DOP). Þeir eru náttúrulega sætir. Ef tómatarnir eru súrir dugar ¼ tsk. af sykri eða ögn af góðri ólífuolíu á hverja dós.',
+        q_en: 'Do I need sugar in pizza sauce?',
+        a_en: 'Not if you use quality Italian plum tomatoes (such as Mutti or San Marzano DOP), which are naturally sweet. If your tomatoes taste sharp, ¼ tsp of sugar or a drizzle of olive oil per can balances the acidity.',
+      },
+    ],
+    relatedRecipeSlugs: ['san-marzano-sosa', 'hvit-sosa', 'sannkallad-napoli-deig'],
+  },
 ];
 
 export function getGuideBySlug(slug: string): DoughGuide | undefined {

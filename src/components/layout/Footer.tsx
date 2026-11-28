@@ -1,3 +1,4 @@
+import NextLink from 'next/link';
 import { Link } from '@/i18n/routing';
 import { useTranslations } from 'next-intl';
 import { BirtingurAdSlot } from '../ads/BirtingurAdSlot';
@@ -53,8 +54,15 @@ export function Footer() {
             </div>
           </div>
           
-          <div className="text-center text-sm text-muted-foreground">
+          <div className="text-center text-sm text-muted-foreground space-y-2">
             <p>&copy; {new Date().getFullYear()} Pizzadeig.is — Allt um pizzu</p>
+            <p className="text-xs flex items-center justify-center gap-3">
+              <NextLink href="/no" className="hover:text-primary transition-colors">Norsk (/no)</NextLink>
+              <span>·</span>
+              <NextLink href="/sv" className="hover:text-primary transition-colors">Svenska (/sv)</NextLink>
+              <span>·</span>
+              <NextLink href="/da" className="hover:text-primary transition-colors">Dansk (/da)</NextLink>
+            </p>
           </div>
         </div>
       </div>

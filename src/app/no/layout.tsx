@@ -23,6 +23,8 @@ export const metadata: Metadata = {
     canonical: 'https://www.pizzadeig.is/no',
     languages: {
       nb: 'https://www.pizzadeig.is/no',
+      sv: 'https://www.pizzadeig.is/sv',
+      da: 'https://www.pizzadeig.is/da',
       is: 'https://www.pizzadeig.is/is',
       en: 'https://www.pizzadeig.is/en',
     },

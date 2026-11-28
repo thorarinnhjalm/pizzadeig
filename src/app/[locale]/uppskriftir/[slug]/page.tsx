@@ -76,10 +76,24 @@ export default async function RecipePage({ params }: { params: Promise<{ slug: s
   const title = isIs ? recipe.title_is : recipe.title_en;
   const description = isIs ? recipe.description_is : recipe.description_en;
   const jsonLd = recipeJsonLd(recipe, locale);
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: isIs ? 'Heim' : 'Home', item: `${SITE_URL}/${locale}` },
+      { '@type': 'ListItem', position: 2, name: isIs ? 'Uppskriftir' : 'Recipes', item: `${SITE_URL}/${locale}/uppskriftir` },
+      { '@type': 'ListItem', position: 3, name: title || recipe.slug, item: `${SITE_URL}/${locale}/uppskriftir/${encodeURIComponent(slug)}` },
+    ],
+  };
+
+  const sameCat = mockRecipes.filter((r) => r.slug !== recipe.slug && r.category === recipe.category);
+  const others = mockRecipes.filter((r) => r.slug !== recipe.slug && r.category !== recipe.category);
+  const relatedRecipes = [...sameCat, ...others].slice(0, 3);
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }} />
       <main className="flex-1 w-full">
         
         {/* ===== FULL-BLEED HERO (Stitch: Masterclass hero) ===== */}
@@ -200,9 +214,67 @@ export default async function RecipePage({ params }: { params: Promise<{ slug: s
                   </p>
                 </div>
               )}
+
+              {/* Quick Tools Cross-Link */}
+              <div className="rounded-2xl bg-secondary/60 border border-(--color-border-light) p-5 flex flex-wrap items-center justify-between gap-4">
+                <p className="text-sm text-(--color-text-secondary)">
+                  {isIs
+                    ? 'Viltu skala deigið í grömmum eða reikna fjölda pizza fyrir veisluna?'
+                    : 'Want to scale dough weights in grams or calculate pizzas for a group?'}
+                </p>
+                <div className="flex flex-wrap gap-3 text-xs font-bold">
+                  <Link href="/deigreiknivel" className="px-4 py-2 rounded-full bg-primary text-white hover:bg-primary/90 transition-colors">
+                    {isIs ? 'Deigreiknivél' : 'Dough Calculator'}
+                  </Link>
+                  <Link href="/veislureiknivel" className="px-4 py-2 rounded-full bg-background border border-(--color-border-light) text-foreground hover:border-primary/40 transition-colors">
+                    {isIs ? 'Veislureiknivél' : 'Party Calculator'}
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </section>
+
+        {/* ===== RELATED RECIPES ===== */}
+        {relatedRecipes.length > 0 && (
+          <section className="container mx-auto px-4 py-12 border-t border-(--color-border-light)">
+            <h2 className="text-2xl md:text-3xl font-bold text-(--color-text-primary) mb-8">
+              {isIs ? 'Tengdar uppskriftir' : 'Related Recipes'}
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {relatedRecipes.map((rel) => {
+                const relTitle = isIs ? rel.title_is : rel.title_en;
+                const relDesc = isIs ? rel.description_is : rel.description_en;
+                return (
+                  <Link
+                    key={rel.slug}
+                    href={`/uppskriftir/${rel.slug}`}
+                    className="group rounded-2xl overflow-hidden bg-background border border-(--color-border-light) shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col"
+                  >
+                    <div className="relative h-44 w-full bg-(--color-bg-tertiary)">
+                      {rel.image_urls?.[0] && (
+                        <Image
+                          src={rel.image_urls[0]}
+                          alt={relTitle}
+                          fill
+                          className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                      )}
+                    </div>
+                    <div className="p-5 flex-1 flex flex-col">
+                      <h3 className="font-bold text-foreground group-hover:text-primary transition-colors mb-1.5">
+                        {relTitle}
+                      </h3>
+                      <p className="text-xs text-(--color-text-secondary) line-clamp-2 flex-1">
+                        {relDesc}
+                      </p>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
+        )}
 
         {/* ===== USER GALLERY ===== */}
         <section className="container mx-auto px-4 py-12">

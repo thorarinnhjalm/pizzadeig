@@ -49,19 +49,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // /skilmalar is intentionally noindex, so it is not listed here.
   // /auglysingar has Icelandic-only content: only the /is URL is listed, with no en alternate.
 
-  // Norwegian Bokmål landing page (standalone traffic experiment)
-  sitemapEntries.push({
-    url: `${BASE_URL}/no`,
-    changeFrequency: 'monthly',
-    priority: 0.85,
-    alternates: {
-      languages: {
-        nb: `${BASE_URL}/no`,
-        is: `${BASE_URL}/is`,
-        en: `${BASE_URL}/en`,
+  // Nordic standalone landing pages (/no, /sv, /da)
+  const nordicAlternates = {
+    nb: `${BASE_URL}/no`,
+    sv: `${BASE_URL}/sv`,
+    da: `${BASE_URL}/da`,
+    is: `${BASE_URL}/is`,
+    en: `${BASE_URL}/en`,
+  };
+  for (const nordicPath of ['/no', '/sv', '/da']) {
+    sitemapEntries.push({
+      url: `${BASE_URL}${nordicPath}`,
+      changeFrequency: 'monthly',
+      priority: 0.85,
+      alternates: {
+        languages: nordicAlternates,
       },
-    },
-  });
+    });
+  }
 
   for (const locale of locales) {
     if (locale === 'is') {
